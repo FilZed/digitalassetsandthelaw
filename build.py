@@ -28,6 +28,7 @@ ROUTLEDGE = ("https://www.routledge.com/Digital-Assets-and-the-Law-Fiat-Money-in
              "Digital-Currency/Zatti-Barresi/p/book/9781032192277")
 GIAPPICHELLI = "https://www.giappichelli.it/digital-assets-and-the-law-9791221103809"
 PREVIEW_URL = "https://books.google.it/books?id=k1XqEAAAQBAJ&lpg=PP1&pg=PP1"
+AWARD_URL = "https://www.treasurychina.com/post/17068.html"
 EBOOK_DOI = "10.4324/9781003258261"
 
 # slug, file name, label in the menu
@@ -135,6 +136,8 @@ def page_home(href):
       <p>The volume has been translated into simplified Chinese by Huang Xiwei
         (<span lang="zh-Hans">黄希韦</span>) and published by China Financial Publishing House
         (<span lang="zh-Hans">中国金融出版社</span>), Beijing, 2025.</p>
+      <p class="feature-award">One of the ten Books of the Year 2025 in finance according to
+        {ext(AWARD_URL, 'TreasuryChina')} (<span lang="zh-Hans">财资一家</span>).</p>
       <p><a class="button light" href="{href('book')}#chinese-edition">About the Chinese edition</a></p>
       </div>
     </section>
@@ -224,6 +227,8 @@ def page_book(href):
         <dt>Publisher</dt><dd>China Financial Publishing House (<span lang="zh-Hans">中国金融出版社</span>), Beijing</dd>
         <dt>Year</dt><dd>2025</dd>
         <dt>ISBN</dt><dd>978-7-5220-2743-2</dd>
+        <dt>Recognition</dt><dd>One of the ten Books of the Year 2025 in finance according to
+          {ext(AWARD_URL, 'TreasuryChina')} (<span lang="zh-Hans">财资一家</span>), November 2025</dd>
         <dt>Record</dt><dd>{ext('https://hdl.handle.net/2158/1502238', 'University of Florence research archive (FLORE)')}</dd>
       </dl>
       </div>
