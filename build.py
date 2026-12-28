@@ -122,8 +122,8 @@ def page_home(href):
           {ext(PREVIEW_URL, 'Book preview').replace('<a ', '<a class="button ghost" ')}
         </div>
       </div>
-      <img src="img/book-cover.jpg" width="993" height="1200"
-           alt="Cover of Digital Assets and the Law: Fiat Money in the Era of Digital Currency">
+      <img class="cutout" src="img/book-cover-cutout.webp" width="740" height="1200"
+           alt="The printed volume Digital Assets and the Law: Fiat Money in the Era of Digital Currency">
     </section>
 
     <section class="feature" aria-labelledby="chinese-title">
