@@ -22,7 +22,12 @@ if (intro && !reducedMotion && !alreadySeen()) {
   const video = intro.querySelector('video');
   intro.hidden = false;
   document.documentElement.classList.add('intro-open');
-  video.play().catch(() => { /* autoplay refused: the poster image stays */ });
+  // Some browsers refuse to start a video by themselves: the still picture stays, and the
+  // video starts at the visitor's first touch or key press.
+  const start = () => video.play().catch(() => {});
+  start();
+  video.addEventListener('canplay', start, { once: true });
+  intro.addEventListener('pointerdown', start, { once: true });
   const timer = setTimeout(close, INTRO_SECONDS * 1000);
   const leave = () => { clearTimeout(timer); close(); };
   intro.querySelector('button').addEventListener('click', leave);

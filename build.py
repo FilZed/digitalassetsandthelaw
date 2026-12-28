@@ -352,18 +352,31 @@ FOOTER = f"""<footer class="site-footer">
 
 # Opening video of the home page; src/intro.js shows it and takes it away after 30 seconds.
 def intro():
-    return f"""<div class="intro" id="intro" hidden>
-  <video muted loop playsinline preload="metadata" poster="{versioned('media/hero-poster.jpg')}" aria-hidden="true">
+    # The names scroll in a band at the foot of the opening screen. The list is written twice
+    # so that the band can loop without a gap; it is hidden from screen readers because the
+    # same names are listed on the page itself.
+    names = "".join(f"<span>{escape(a)}</span>" for a in AUTHORS)
+    return f"""<div class="intro" id="intro" hidden
+     style="background-image: url('{versioned('media/hero-poster.jpg')}')">
+  <video autoplay muted loop playsinline preload="auto" poster="{versioned('media/hero-poster.jpg')}" aria-hidden="true">
     <source src="{versioned('media/hero.mp4')}" type="video/mp4">
   </video>
   <div class="intro-text">
+    <p class="intro-kicker">Routledge-Giappichelli Studies in Law · 2024</p>
     <p class="intro-title">{BOOK_TITLE}</p>
     <p class="intro-sub">{BOOK_SUBTITLE}</p>
-    <button type="button">Enter the site</button>
+    <p class="intro-pitch">Twenty-two authors on central bank digital currencies, stablecoins
+      and the law of money. Edited by Filippo Zatti and Rosa Giovanna Barresi.</p>
+    <p class="intro-news"><strong>New:</strong> six contributions discuss the volume in the book
+      symposium of <cite>Accounting, Economics, and Law: A Convivium</cite>.</p>
+    <button type="button">Explore the book</button>
+    <div class="intro-progress" aria-hidden="true"><span></span></div>
   </div>
+  <div class="intro-names" aria-hidden="true"><div>{names}{names}</div></div>
 </div>
 <script type="module" src="{versioned('intro.js')}"></script>
 """
+
 
 BOOK_JSONLD = json.dumps({
     "@context": "https://schema.org",
