@@ -73,6 +73,21 @@ main { padding: 2.5rem 0 4rem; }
 .button.ghost { background: transparent; color: var(--teal); border: 1px solid var(--teal); }
 .button.ghost:hover { background: var(--teal); color: #fff; }
 
+.feature {
+  background: var(--teal-dark); color: #fff; border-radius: 6px;
+  padding: 2.25rem 2rem; margin: 3rem 0 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2.5rem; align-items: center;
+}
+.feature img { max-height: 27rem; width: auto; margin: 0 auto; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)); }
+.edition { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 2.5rem; }
+.edition h2 { margin-top: 0; }
+.edition img { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25)); }
+.feature .kicker { color: #f3c9a8; }
+.feature-title { font-size: clamp(2.2rem, 7vw, 3.75rem); line-height: 1.15; font-weight: 700; margin: 0.25rem 0 0; letter-spacing: 0.04em; }
+.feature-sub { font-size: clamp(1.2rem, 3.5vw, 1.75rem); margin: 0.35rem 0 1.1rem; opacity: 0.92; }
+.button.light { background: #fff; color: var(--teal-dark); }
+.button.light:hover { background: #f3c9a8; color: var(--teal-dark); }
+
 .notice {
   border-left: 4px solid var(--red); background: #fff;
   padding: 1rem 1.25rem; margin: 2.5rem 0; border-radius: 0 4px 4px 0;
@@ -114,7 +129,10 @@ dl.biblio dd { margin: 0; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; padding: 1.5rem 0 2.5rem; }
 
 @media (max-width: 44rem) {
-  .hero, .event { grid-template-columns: 1fr; }
+  .hero, .event, .feature, .edition { grid-template-columns: 1fr; }
+  .feature { text-align: center; padding: 1.75rem 1.25rem; }
+  .feature img { max-height: 20rem; }
+  .edition img { max-width: 11rem; }
   .hero img { max-height: 22rem; }
 }
 

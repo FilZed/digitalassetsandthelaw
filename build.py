@@ -125,6 +125,20 @@ def page_home(href):
            alt="Cover of Digital Assets and the Law: Fiat Money in the Era of Digital Currency">
     </section>
 
+    <section class="feature" aria-labelledby="chinese-title">
+      <img src="img/chinese-cover.webp" width="720" height="1022" loading="lazy"
+           alt="Cover of the Chinese edition, published by China Financial Publishing House">
+      <div>
+      <p class="kicker" id="chinese-title">Now in Chinese</p>
+      <p class="feature-title" lang="zh-Hans">数字资产与法律</p>
+      <p class="feature-sub" lang="zh-Hans">数字货币时代的法定货币</p>
+      <p>The volume has been translated into simplified Chinese by Huang Xiwei
+        (<span lang="zh-Hans">黄希韦</span>) and published by China Financial Publishing House
+        (<span lang="zh-Hans">中国金融出版社</span>), Beijing, 2025.</p>
+      <p><a class="button light" href="{href('book')}#chinese-edition">About the Chinese edition</a></p>
+      </div>
+    </section>
+
     <aside class="notice" aria-labelledby="notice-title">
       <p class="kicker" id="notice-title">Book Symposium</p>
       <p>Six contributions discussing the volume are now online in
@@ -198,7 +212,10 @@ def page_book(href):
       <img src="img/book-spine.jpg" width="900" height="1200"
            alt="The printed volume seen from the spine and the back cover">
     </section>
-    <section aria-labelledby="chinese-edition">
+    <section class="edition" aria-labelledby="chinese-edition">
+      <img src="img/chinese-cover.webp" width="720" height="1022" loading="lazy"
+           alt="Cover of the Chinese edition, published by China Financial Publishing House">
+      <div>
       <h2 id="chinese-edition">Chinese edition</h2>
       <p>A translation into simplified Chinese was published in 2025.</p>
       <dl class="biblio">
@@ -209,6 +226,7 @@ def page_book(href):
         <dt>ISBN</dt><dd>978-7-5220-2743-2</dd>
         <dt>Record</dt><dd>{ext('https://hdl.handle.net/2158/1502238', 'University of Florence research archive (FLORE)')}</dd>
       </dl>
+      </div>
     </section>
 {''.join(sections)}
   </div>"""
@@ -379,8 +397,8 @@ def intro():
     <p class="intro-sub">{BOOK_SUBTITLE}</p>
     <p class="intro-pitch">Twenty-two authors on central bank digital currencies, stablecoins
       and the law of money. Edited by Filippo Zatti and Rosa Giovanna Barresi.</p>
-    <p class="intro-news"><strong>New:</strong> six contributions discuss the volume in the book
-      symposium of <cite>Accounting, Economics, and Law: A Convivium</cite>.</p>
+    <p class="intro-news"><strong>New:</strong> the Chinese edition (Beijing, 2025) and a book
+      symposium in <cite>Accounting, Economics, and Law: A Convivium</cite>.</p>
     <button type="button">Explore the book</button>
     <div class="intro-progress" aria-hidden="true"><span></span></div>
   </div>
