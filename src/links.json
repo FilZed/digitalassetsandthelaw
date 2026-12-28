@@ -1,0 +1,161 @@
+[
+ {
+  "group": "Publishers",
+  "items": [
+   {
+    "name": "Routledge",
+    "url": "https://www.routledge.com/Digital-Assets-and-the-Law-Fiat-Money-in-the-Era-of-Digital-Currency/Zatti-Barresi/p/book/9781032192277"
+   },
+   {
+    "name": "Giappichelli",
+    "url": "https://www.giappichelli.it/digital-assets-and-the-law-9791221103809"
+   }
+  ]
+ },
+ {
+  "group": "eBook",
+  "items": []
+ },
+ {
+  "group": "Libraries",
+  "items": [
+   {
+    "name": "Taylor&Francis",
+    "url": "https://www.taylorfrancis.com/books/edit/10.4324/9781003258261/digital-assets-law-filippo-zatti-rosa-giovanna-barresi?refId=207ec7b4-a7af-4af0-b4dc-92d05cbb8091&context=ubx"
+   },
+   {
+    "name": "WorldCat",
+    "url": "https://search.worldcat.org/search?q=ti%3ADigital+Assets+and+the+Law+%3A+Fiat+Money+in+the+Era+of+Digital+Currency&fq=mt%3Abks"
+   },
+   {
+    "name": "OPAC SBN (Italy)",
+    "url": "https://opac.sbn.it/en-US/risultati-ricerca-avanzata/-/opac-adv/index/1/ITICCUBMT0039312?struct%3A3008=ricerca.frase%3A4%3D1&fieldstruct%5B1%5D=ricerca.parole_tutte%3A4%3D6&fieldaccess%5B1%5D=Titolo%3A4&struct%3A8019=ricerca.parole_almeno_una%3A%40or%40&struct%3A3022=ricerca.parole_tutte%3A4%3D6&fieldstruct%5B11%5D=ricerca.parole_tutte%3A4%3D6&fieldop%5B2%5D=AND%3A%40and%40&fieldstruct%5B9%5D=ricerca.parole_tutte%3A4%3D6&struct%3A3020=ricerca.parole_tutte%3A4%3D6&fieldaccess%5B3%5D=ISBN%3A7&struct%3A3087=ricerca.parole_tutte%3A4%3D6&struct%3A1001=ricerca.parole_almeno_una%3A%40or%40&fieldop%5B0%5D=AND%3A%40and%40&fieldstruct%5B3%5D=ricerca.parole_tutte%3A4%3D6&fieldaccess%5B10%5D=Numero_opera%3A3006%3Anocheck&fieldaccess%5B9%5D=ISMN%3A1092%3Anocheck&struct%3A5522=ricerca.parole_almeno_una%3A%40or%40&struct%3A3024=ricerca.parole_tutte%3A4%3D6&fieldaccess2%5B0%5D=Nome%3A1002%3Anocheck&struct%3A3091=ricerca.parole_tutte%3A4%3D6&struct%3A3050=ricerca.parole_tutte%3A4%3D6&_cacheid=1716536518220&fieldstruct%5B0%5D=ricerca.parole_tutte%3A4%3D6&fieldstruct2%5B0%5D=ricerca.parole_tutte%3A4%3D6&struct%3A3018=ricerca.parole_tutte%3A4%3D6&fieldaccess%5B2%5D=Soggetto%3A21&fieldaccess%5B0%5D=Autore%3A1003%3Anocheck&fieldop2%5B0%5D=AND%3A%40and%40&fieldstruct%5B10%5D=ricerca.frase%3A4%3D1&fieldop%5B3%5D=AND%3A%40and%40&fieldop%5B1%5D=AND%3A%40and%40&fieldstruct%5B2%5D=ricerca.parole_tutte%3A4%3D6&fieldaccess%5B11%5D=Rappresentazione%3A3089%3Anocheck&struct%3A5533=ricerca.parole_almeno_una%3A%40or%40&struct%3A3058=ricerca.parole_tutte%3A4%3D6&struct%3A7016=ricerca.parole_tutte%3A4%3D6&fieldvalue%5B3%5D=9791221103809"
+   },
+   {
+    "name": "Library Hub Discover (UK)",
+    "url": "https://discover.libraryhub.jisc.ac.uk/search?q=author%3A%20Zatti%2C%20Filippo&rn=1"
+   },
+   {
+    "name": "Gemeinsamer Bibliotheksverbund (DE)",
+    "url": "https://gvk.k10plus.de/SET=2/TTL=15/MAT=/NOMAT=T/CLK?IKT=8062&TRM=Digital+assets+and+the+law"
+   },
+   {
+    "name": "MIT Libraries",
+    "url": "https://mit.primo.exlibrisgroup.com/permalink/01MIT_INST/ejdckj/alma9935643502806761"
+   },
+   {
+    "name": "SOLO University of Oxford",
+    "url": "https://solo.bodleian.ox.ac.uk/permalink/44OXF_INST/35n82s/alma991025486215407026"
+   },
+   {
+    "name": "Harvard Library",
+    "url": "https://hollis.harvard.edu/permalink/f/1lqd3jo/HVD_RECAPSCSB-14770193"
+   },
+   {
+    "name": "NUS Libraries",
+    "url": "https://go.exlibris.link/D2BqSBGM"
+   },
+   {
+    "name": "Berkeley Library",
+    "url": "https://search.library.berkeley.edu/discovery/search?query=any,contains,Digital%20assets%20and%20the%20law%20:%20fiat%20money%20in%20the%20era%20of%20digital%20currenc&tab=Default_UCLibrarySearch&search_scope=DN_and_CI&vid=01UCS_BER:UCB&offset=0"
+   },
+   {
+    "name": "Cornell University Library",
+    "url": "https://catalog.library.cornell.edu/catalog/16180198"
+   },
+   {
+    "name": "Princeton University Library",
+    "url": "https://catalog.princeton.edu/catalog/99130636636606421"
+   },
+   {
+    "name": "Yale Library",
+    "url": "https://search.library.yale.edu/catalog/b1902682"
+   },
+   {
+    "name": "University of Toronto Library",
+    "url": "https://librarysearch.library.utoronto.ca/permalink/01UTORONTO_INST/14bjeso/alma991107324165806196"
+   },
+   {
+    "name": "ANU Library",
+    "url": "https://anu.primo.exlibrisgroup.com/permalink/61ANU_INST/1alil8h/alma991027082936707631"
+   },
+   {
+    "name": "British Columbia University Library",
+    "url": "https://gw2jh3xr2c.search.serialssolutions.com/?sid=sersol&SS_jc=TC0002956193&title=Digital%20assets%20and%20the%20law%20%3A%20fiat%20money%20in%20the%20era%20of%20digital%20currency"
+   },
+   {
+    "name": "NYU University Library",
+    "url": "https://search.library.nyu.edu/permalink/01NYU_INST/1d6v258/alma9999423506407871"
+   },
+   {
+    "name": "Seoul National University Library",
+    "url": "https://snu-primo.hosted.exlibrisgroup.com/permalink/f/1qb4pk8/82SNU_INST51924306190002591"
+   },
+   {
+    "name": "Monash Library",
+    "url": "https://monash.primo.exlibrisgroup.com/permalink/61MONASH_AU/1o6fval/alma9940748817701751"
+   },
+   {
+    "name": "Kyoto University Library",
+    "url": "https://kuline.kulib.kyoto-u.ac.jp/opac/opac_link/bibid/BB08754331"
+   },
+   {
+    "name": "Johns Hopkins University Library",
+    "url": "https://catalyst.library.jhu.edu/permalink/01JHU_INST/t3c16/alma991060682567007861"
+   },
+   {
+    "name": "UCLA Library",
+    "url": "https://search.library.ucla.edu/discovery/search?query=any,contains,9781032192277&vid=01UCS_LAL:UCLA"
+   },
+   {
+    "name": "McGill University Library",
+    "url": "https://mcgill.on.worldcat.org/oclc/1401910063"
+   },
+   {
+    "name": "Columbia University Library",
+    "url": "https://clio.columbia.edu/catalog/SCSB-14770193"
+   }
+  ]
+ },
+ {
+  "group": "Bookshops",
+  "items": [
+   {
+    "name": "la Feltrinelli",
+    "url": "https://www.lafeltrinelli.it/digital-assets-and-the-law-libro-rosa-giovanna-barresi-filippo-zatti/e/9791221103809#cc-anchor-dettagli"
+   },
+   {
+    "name": "Amazon.it",
+    "url": "https://www.amazon.it/Digital-Assets-Law-Money-Currency/dp/1032192275"
+   },
+   {
+    "name": "libreriauniversitaria.it",
+    "url": "https://www.libreriauniversitaria.it/digital-assets-and-law-taylor/book/9781032192277"
+   },
+   {
+    "name": "Hoepli.it",
+    "url": "https://www.hoepli.it/libro/digital-assets-and-the-law/9791221103809.html?from=Suggerimento+Ricerca"
+   },
+   {
+    "name": "Magers & Quinn",
+    "url": "https://www.magersandquinn.com/product/DIGITAL-ASSETS--THE-LAW/25785802"
+   },
+   {
+    "name": "Chapter2Books",
+    "url": "https://chapter2books.indielite.org/book/9781032192277"
+   },
+   {
+    "name": "BooksPlease",
+    "url": "https://booksplea.se/digital-assets-and-the-law-fiat-money-in-the-era-of-digital-currency-by-filippo-zatti-9781032192277/?setCurrencyId=1"
+   },
+   {
+    "name": "booktopia",
+    "url": "https://www.booktopia.com.au/digital-assets-and-the-law-filippo-zatti/book/9781032192277.html"
+   },
+   {
+    "name": "Akademika",
+    "url": "https://www.akademika.no/jus/digital-assets-and-law/9781032192277"
+   }
+  ]
+ }
+]
