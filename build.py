@@ -160,7 +160,7 @@ def page_home(href):
       <figure>
         <blockquote>“… a commendable contribution to the academic literature on digital
           currencies.”</blockquote>
-        <figcaption>Pier Mario Lupinu, book review, <cite>Banking &amp; Finance Law Review</cite>,
+        <figcaption>Pier Mario Lupinu (University of Glasgow), book review, <cite>Banking &amp; Finance Law Review</cite>,
           (2024) 40(3) BFLR ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')})</figcaption>
       </figure>
     </section>
@@ -260,7 +260,7 @@ def page_book(href):
       <figure>
         <blockquote>“… a commendable contribution to the academic literature on digital
           currencies.”</blockquote>
-        <figcaption>Pier Mario Lupinu, book review, <cite>Banking &amp; Finance Law Review</cite>,
+        <figcaption>Pier Mario Lupinu (University of Glasgow), book review, <cite>Banking &amp; Finance Law Review</cite>,
           (2024) 40(3) BFLR ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')})</figcaption>
       </figure>
     </section>
