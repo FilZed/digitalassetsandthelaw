@@ -127,7 +127,8 @@ dl.biblio dd { margin: 0; }
 .intro {
   position: fixed; inset: 0; z-index: 100; color: #fff;
   background: #10222a center / cover no-repeat;
-  display: grid; place-items: center; text-align: center; overflow: hidden;
+  /* A column: the texts take the room that is there, the band of names keeps the foot. */
+  display: flex; flex-direction: column; text-align: center; overflow: hidden;
   transition: opacity 0.8s ease;
 }
 .intro.leaving { opacity: 0; pointer-events: none; }
@@ -140,7 +141,11 @@ dl.biblio dd { margin: 0; }
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(rgba(16, 34, 42, 0.35), rgba(16, 34, 42, 0.75));
 }
-.intro-text { position: relative; z-index: 1; padding: 1.5rem 1.5rem 5rem; max-width: 50rem; }
+.intro-text {
+  position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: safe center; align-items: center;
+  width: 100%; max-width: 50rem; margin: 0 auto; padding: 1.5rem 1.5rem 1rem;
+}
 .intro-text > * { animation: intro-rise 0.9s ease-out both; }
 .intro-text > :nth-child(2) { animation-delay: 0.3s; }
 .intro-text > :nth-child(3) { animation-delay: 0.7s; }
@@ -154,19 +159,19 @@ dl.biblio dd { margin: 0; }
 .intro-pitch { font-size: clamp(1rem, 2vw, 1.2rem); margin: 0 auto 0.6rem; max-width: 38rem; }
 .intro-news { font-size: 1rem; margin: 0 auto 2rem; max-width: 38rem; }
 .intro button {
-  font: inherit; font-weight: 600; color: var(--teal-dark); background: #fff;
+  flex: none; font: inherit; font-weight: 600; color: var(--teal-dark); background: #fff;
   border: 1px solid #fff; border-radius: 4px; padding: 0.7rem 1.6rem; cursor: pointer;
 }
 .intro button:hover { background: transparent; color: #fff; }
 .intro button:focus-visible { outline-color: #fff; }
 /* A thin line that fills in thirty seconds: the time left before the page opens by itself. */
-.intro-progress { width: 12rem; height: 2px; margin: 1.5rem auto 0; background: rgba(255, 255, 255, 0.3); }
+.intro-progress { width: 12rem; height: 2px; flex: none; margin: 1.5rem auto 0; background: rgba(255, 255, 255, 0.3); }
 .intro-progress span {
   display: block; height: 100%; background: #fff; transform-origin: left;
   animation: intro-fill 30s linear both;
 }
 .intro-names {
-  position: absolute; left: 0; right: 0; bottom: 1.5rem; z-index: 1;
+  position: relative; z-index: 1; flex: none; padding: 0.75rem 0 1.25rem;
   white-space: nowrap; font-family: var(--serif); font-size: 1.15rem; opacity: 0.9;
 }
 .intro-names div { display: inline-block; animation: intro-scroll 80s linear infinite; }
@@ -176,3 +181,15 @@ dl.biblio dd { margin: 0; }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
 @keyframes intro-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes intro-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Phones and other small or low screens: smaller type, tighter spacing, no series line. */
+@media (max-width: 34rem), (max-height: 40rem) {
+  .intro-text { padding: 1rem 1.1rem 0.5rem; }
+  .intro-kicker { display: none; }
+  .intro-title { font-size: clamp(1.7rem, 8.5vw, 2.4rem); }
+  .intro-sub { font-size: 1rem; margin: 0.5rem 0 1rem; }
+  .intro-pitch, .intro-news { font-size: 0.95rem; line-height: 1.45; }
+  .intro-news { margin-bottom: 1.25rem; }
+  .intro-progress { margin-top: 1rem; }
+  .intro-names { font-size: 1rem; padding: 0.5rem 0 0.9rem; }
+}
