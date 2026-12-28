@@ -150,13 +150,16 @@ def page_home(href):
     </aside>
 
     <section class="review" aria-labelledby="review-title">
-      <h2 id="review-title">Reviewed in the European Law Review</h2>
+      <h2 id="review-title">Reviews</h2>
       <figure>
         <blockquote>“… a valuable contribution to the understanding of a topic that […]
           should be better known.”</blockquote>
         <figcaption>Filippo Annunziata (Bocconi University), book review,
           <cite>European Law Review</cite>, (2025) 50 E.L. Rev. 234–236</figcaption>
       </figure>
+      <p class="review-more">Also reviewed by Pier Mario Lupinu in the
+        <cite>Banking &amp; Finance Law Review</cite>, (2024) 40(3) BFLR
+        ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')}).</p>
     </section>
 
     <section aria-labelledby="authors-title">
@@ -251,6 +254,9 @@ def page_book(href):
         <figcaption>Filippo Annunziata (Bocconi University), book review,
           <cite>European Law Review</cite>, (2025) 50 E.L. Rev. 234–236</figcaption>
       </figure>
+      <p class="review-more">Also reviewed by Pier Mario Lupinu in the
+        <cite>Banking &amp; Finance Law Review</cite>, (2024) 40(3) BFLR
+        ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')}).</p>
     </section>
 {''.join(sections)}
   </div>"""

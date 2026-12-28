@@ -94,6 +94,7 @@ main { padding: 2.5rem 0 4rem; }
 
 .review figure { margin: 0; border-left: 4px solid var(--teal); padding: 0.25rem 0 0.25rem 1.25rem; }
 .review blockquote { margin: 0 0 0.5rem; font-family: var(--serif); font-size: 1.35rem; line-height: 1.45; color: var(--teal-dark); }
+.review-more { margin: 1rem 0 0; }
 .review figcaption { color: var(--muted); font-size: 0.95rem; }
 
 .notice {
