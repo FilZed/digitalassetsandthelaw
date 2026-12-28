@@ -7,6 +7,7 @@ Reads src/ (style.css, intro.js, links.json, posts.json) and writes the pages in
 docs/ (the folder GitHub Pages serves), next to docs/img/. It also writes preview/index.html, a single
 page that shows every page of the site in one document, for review.
 """
+import hashlib
 import json
 import shutil
 from html import escape
@@ -88,6 +89,16 @@ TITLES = {
     "editors": f"The Editors | {BOOK_TITLE}",
     "social": f"On LinkedIn | {BOOK_TITLE}",
 }
+
+
+def versioned(name):
+    """A file name followed by a short fingerprint of its content.
+
+    Browsers keep style sheets and scripts in their cache; the fingerprint changes whenever
+    the file changes, so visitors always get the current one.
+    """
+    source = SRC / name if (SRC / name).exists() else OUT / name
+    return f"{name}?v={hashlib.sha256(source.read_bytes()).hexdigest()[:10]}"
 
 
 def ext(url, text):
@@ -340,9 +351,10 @@ FOOTER = f"""<footer class="site-footer">
 </footer>"""
 
 # Opening video of the home page; src/intro.js shows it and takes it away after 30 seconds.
-INTRO = f"""<div class="intro" id="intro" hidden>
-  <video muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-hidden="true">
-    <source src="media/hero.mp4" type="video/mp4">
+def intro():
+    return f"""<div class="intro" id="intro" hidden>
+  <video muted loop playsinline preload="metadata" poster="{versioned('media/hero-poster.jpg')}" aria-hidden="true">
+    <source src="{versioned('media/hero.mp4')}" type="video/mp4">
   </video>
   <div class="intro-text">
     <p class="intro-title">{BOOK_TITLE}</p>
@@ -350,7 +362,7 @@ INTRO = f"""<div class="intro" id="intro" hidden>
     <button type="button">Enter the site</button>
   </div>
 </div>
-<script type="module" src="intro.js"></script>
+<script type="module" src="{versioned('intro.js')}"></script>
 """
 
 BOOK_JSONLD = json.dumps({
@@ -394,10 +406,10 @@ def build_site():
 <meta property="og:description" content="{escape(DESCRIPTIONS[slug], quote=True)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE_URL}/img/book-cover.jpg">
-<link rel="stylesheet" href="style.css">{jsonld}
+<link rel="stylesheet" href="{versioned('style.css')}">{jsonld}
 </head>
 <body>
-{INTRO if slug == "home" else ""}{header(href, slug)}
+{intro() if slug == "home" else ""}{header(href, slug)}
 <main id="content">{PAGES[slug](href)}
 </main>
 {FOOTER}
