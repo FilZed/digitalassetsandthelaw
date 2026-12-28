@@ -3,7 +3,7 @@
 
 Usage:  python3 build.py
 
-Reads src/ (style.css, links.json, posts.json) and writes the pages into
+Reads src/ (style.css, intro.js, links.json, posts.json) and writes the pages into
 docs/ (the folder GitHub Pages serves), next to docs/img/. It also writes preview/index.html, a single
 page that shows every page of the site in one document, for review.
 """
@@ -339,6 +339,20 @@ FOOTER = f"""<footer class="site-footer">
   </div>
 </footer>"""
 
+# Opening video of the home page; src/intro.js shows it and takes it away after 30 seconds.
+INTRO = f"""<div class="intro" id="intro" hidden>
+  <video muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-hidden="true">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="intro-text">
+    <p class="intro-title">{BOOK_TITLE}</p>
+    <p class="intro-sub">{BOOK_SUBTITLE}</p>
+    <button type="button">Enter the site</button>
+  </div>
+</div>
+<script type="module" src="intro.js"></script>
+"""
+
 BOOK_JSONLD = json.dumps({
     "@context": "https://schema.org",
     "@type": "Book",
@@ -361,7 +375,8 @@ def build_site():
     def href(slug):
         return "./" if slug == "home" else files[slug]
 
-    (OUT / "style.css").write_text((SRC / "style.css").read_text(encoding="utf-8"), encoding="utf-8")
+    for name in ("style.css", "intro.js"):
+        (OUT / name).write_text((SRC / name).read_text(encoding="utf-8"), encoding="utf-8")
     for slug, name, _ in NAV:
         canonical = SITE_URL + "/" + ("" if slug == "home" else name)
         jsonld = (f'\n<script type="application/ld+json">\n{BOOK_JSONLD}\n</script>'
@@ -382,7 +397,7 @@ def build_site():
 <link rel="stylesheet" href="style.css">{jsonld}
 </head>
 <body>
-{header(href, slug)}
+{INTRO if slug == "home" else ""}{header(href, slug)}
 <main id="content">{PAGES[slug](href)}
 </main>
 {FOOTER}
