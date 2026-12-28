@@ -149,6 +149,16 @@ def page_home(href):
       <p><a href="{href('symposium')}">Read the symposium</a></p>
     </aside>
 
+    <section class="review" aria-labelledby="review-title">
+      <h2 id="review-title">Reviewed in the European Law Review</h2>
+      <figure>
+        <blockquote>“… a valuable contribution to the understanding of a topic that […]
+          should be better known.”</blockquote>
+        <figcaption>Filippo Annunziata (Bocconi University), book review,
+          <cite>European Law Review</cite>, (2025) 50 E.L. Rev. 234–236</figcaption>
+      </figure>
+    </section>
+
     <section aria-labelledby="authors-title">
       <h2 id="authors-title">The authors</h2>
       <ul class="authors">
@@ -232,6 +242,15 @@ def page_book(href):
         <dt>Record</dt><dd>{ext('https://hdl.handle.net/2158/1502238', 'University of Florence research archive (FLORE)')}</dd>
       </dl>
       </div>
+    </section>
+    <section class="review" aria-labelledby="reviews">
+      <h2 id="reviews">Reviews</h2>
+      <figure>
+        <blockquote>“… a valuable contribution to the understanding of a topic that […]
+          should be better known.”</blockquote>
+        <figcaption>Filippo Annunziata (Bocconi University), book review,
+          <cite>European Law Review</cite>, (2025) 50 E.L. Rev. 234–236</figcaption>
+      </figure>
     </section>
 {''.join(sections)}
   </div>"""

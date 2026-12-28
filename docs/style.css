@@ -92,6 +92,10 @@ main { padding: 2.5rem 0 4rem; }
 .button.light { background: #fff; color: var(--teal-dark); }
 .button.light:hover { background: #f3c9a8; color: var(--teal-dark); }
 
+.review figure { margin: 0; border-left: 4px solid var(--teal); padding: 0.25rem 0 0.25rem 1.25rem; }
+.review blockquote { margin: 0 0 0.5rem; font-family: var(--serif); font-size: 1.35rem; line-height: 1.45; color: var(--teal-dark); }
+.review figcaption { color: var(--muted); font-size: 0.95rem; }
+
 .notice {
   border-left: 4px solid var(--red); background: #fff;
   padding: 1rem 1.25rem; margin: 2.5rem 0; border-radius: 0 4px 4px 0;
