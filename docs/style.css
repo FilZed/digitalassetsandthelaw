@@ -131,6 +131,9 @@ dl.biblio dd { margin: 0; }
   display: flex; flex-direction: column; text-align: center; overflow: hidden;
   transition: opacity 0.8s ease;
 }
+/* Until intro.js shows it, the opening screen carries the "hidden" attribute. The rule is
+   needed because the display value above would otherwise override that attribute. */
+.intro[hidden] { display: none; }
 .intro.leaving { opacity: 0; pointer-events: none; }
 /* The picture drifts slowly, so the screen moves even where a browser refuses to play video. */
 .intro video {
