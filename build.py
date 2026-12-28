@@ -157,9 +157,12 @@ def page_home(href):
         <figcaption>Filippo Annunziata (Bocconi University), book review,
           <cite>European Law Review</cite>, (2025) 50 E.L. Rev. 234–236</figcaption>
       </figure>
-      <p class="review-more">Also reviewed by Pier Mario Lupinu in the
-        <cite>Banking &amp; Finance Law Review</cite>, (2024) 40(3) BFLR
-        ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')}).</p>
+      <figure>
+        <blockquote>“… a commendable contribution to the academic literature on digital
+          currencies.”</blockquote>
+        <figcaption>Pier Mario Lupinu, book review, <cite>Banking &amp; Finance Law Review</cite>,
+          (2024) 40(3) BFLR ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')})</figcaption>
+      </figure>
     </section>
 
     <section aria-labelledby="authors-title">
@@ -254,9 +257,12 @@ def page_book(href):
         <figcaption>Filippo Annunziata (Bocconi University), book review,
           <cite>European Law Review</cite>, (2025) 50 E.L. Rev. 234–236</figcaption>
       </figure>
-      <p class="review-more">Also reviewed by Pier Mario Lupinu in the
-        <cite>Banking &amp; Finance Law Review</cite>, (2024) 40(3) BFLR
-        ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')}).</p>
+      <figure>
+        <blockquote>“… a commendable contribution to the academic literature on digital
+          currencies.”</blockquote>
+        <figcaption>Pier Mario Lupinu, book review, <cite>Banking &amp; Finance Law Review</cite>,
+          (2024) 40(3) BFLR ({ext('https://doi.org/10.2139/ssrn.6802299', 'text on SSRN')})</figcaption>
+      </figure>
     </section>
 {''.join(sections)}
   </div>"""
