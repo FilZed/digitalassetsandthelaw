@@ -30,6 +30,10 @@ GIAPPICHELLI = "https://www.giappichelli.it/digital-assets-and-the-law-979122110
 PREVIEW_URL = "https://books.google.it/books?id=k1XqEAAAQBAJ&lpg=PP1&pg=PP1"
 AWARD_URL = "https://www.treasurychina.com/post/17068.html"
 EBOOK_DOI = "10.4324/9781003258261"
+SCOPUS_EID = "2-s2.0-85184561155"
+SCOPUS_URL = "https://www.scopus.com/pages/publications/85184561155"
+FLORE_URL = "https://hdl.handle.net/2158/1329672"
+OPENALEX_URL = "https://openalex.org/W4390004955"
 
 # slug, file name, label in the menu
 NAV = [
@@ -224,8 +228,11 @@ def page_book(href):
           <dt>Editors</dt><dd>Filippo Zatti and Rosa Giovanna Barresi</dd>
           <dt>Series</dt><dd>Routledge-Giappichelli Studies in Law</dd>
           <dt>Year</dt><dd>2024</dd>
-          <dt>ISBN</dt><dd>978-1-032-19227-7 (hardback) · 978-1-032-19235-2 (paperback)</dd>
+          <dt>ISBN</dt><dd>978-1-032-19227-7 (hardback)<br>978-1-032-19235-2 (paperback)<br>
+            978-1-003-25826-1 (e-book)<br>979-12-211-0380-9 (Giappichelli)</dd>
           <dt>E-book DOI</dt><dd>{ext('https://doi.org/' + EBOOK_DOI, EBOOK_DOI)}</dd>
+          <dt>Scopus ID</dt><dd>{ext(SCOPUS_URL, SCOPUS_EID)}</dd>
+          <dt>Record</dt><dd>{ext(FLORE_URL, 'University of Florence research archive (FLORE)')}</dd>
         </dl>
       </div>
       <img src="img/book-spine.jpg" width="900" height="1200"
@@ -453,7 +460,12 @@ BOOK_JSONLD = json.dumps({
     "publisher": [{"@type": "Organization", "name": "Routledge"},
                   {"@type": "Organization", "name": "Giappichelli"}],
     "datePublished": "2024",
-    "isbn": "9781032192277",
+    "isbn": ["9781032192277", "9781032192352", "9781003258261", "9791221103809"],
+    "identifier": [
+        {"@type": "PropertyValue", "propertyID": "DOI", "value": EBOOK_DOI},
+        {"@type": "PropertyValue", "propertyID": "Scopus EID", "value": SCOPUS_EID},
+    ],
+    "sameAs": [f"https://doi.org/{EBOOK_DOI}", FLORE_URL, OPENALEX_URL],
     "inLanguage": "en",
     "url": SITE_URL + "/",
     "image": SITE_URL + "/img/book-cover.jpg",
