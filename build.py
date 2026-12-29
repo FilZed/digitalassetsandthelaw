@@ -195,6 +195,34 @@ def page_home(href):
   </div>"""
 
 
+def citations_panel():
+    """Citation counts as small bar charts; every value is also written as text."""
+    data = json.loads((SRC / "citations.json").read_text(encoding="utf-8"))
+    top = max(s["count"] for s in data["sources"])
+    rows = "\n".join(
+        f"""          <li>{ext(s['url'], escape(s['name']))}
+            <span class="bar"><span style="width: {100 * s['count'] / top:.1f}%"></span></span>
+            <strong>{s['count']}</strong></li>""" for s in data["sources"])
+    years = data["by_year"]["years"]
+    peak = max(n for _, n in years)
+    cols = "\n".join(
+        f"""          <li><strong>{n}</strong><span class="col" style="height: {5 * n / peak:.2f}rem"></span>{y}</li>"""
+        for y, n in years)
+    return f"""<section class="cites" aria-labelledby="cites-title">
+        <h2 id="cites-title">Citations of the book</h2>
+        <h3>By database</h3>
+        <ul class="cite-rows">
+{rows}
+        </ul>
+        <h3>By year ({escape(data['by_year']['source'])})</h3>
+        <ul class="cite-years">
+{cols}
+        </ul>
+        <p>Checked on {escape(data['checked'])}. Each database covers different publications,
+          so the totals differ. Citations of single chapters are not included.</p>
+      </section>"""
+
+
 def page_book(href):
     groups = json.loads((SRC / "links.json").read_text(encoding="utf-8"))
     # On the old page the e-book link sat under "Libraries".
@@ -219,7 +247,7 @@ def page_book(href):
     </section>""")
     return f"""
   <div class="wrap">
-    <section class="hero">
+    <section class="hero top">
       <div>
         <p class="kicker">The book</p>
         <h1>{BOOK_TITLE}</h1>
@@ -235,8 +263,11 @@ def page_book(href):
           <dt>Record</dt><dd>{ext(FLORE_URL, 'University of Florence research archive (FLORE)')}</dd>
         </dl>
       </div>
+      <div class="aside">
       <img src="img/book-spine.jpg" width="900" height="1200"
            alt="The printed volume seen from the spine and the back cover">
+      {citations_panel()}
+      </div>
     </section>
     <section class="edition" aria-labelledby="chinese-edition">
       <img src="img/chinese-cover.webp" width="720" height="1022" loading="lazy"

@@ -124,6 +124,23 @@ dl.biblio { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1
 dl.biblio dt { color: var(--muted); }
 dl.biblio dd { margin: 0; }
 
+/* Citation counts on "The Book" */
+.hero.top { align-items: start; }
+.aside img { max-height: 15rem; }
+.cites { margin-top: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1.25rem 1.5rem; }
+.cites h2 { margin: 0; font-size: 1.35rem; }
+.cites h3 { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 1rem 0 0.4rem; }
+.cites ul { list-style: none; margin: 0; padding: 0; }
+.cites strong { font-size: 1.15rem; color: var(--teal-dark); }
+.cite-rows li { display: grid; grid-template-columns: 9rem 1fr 1.75rem; gap: 0.75rem; align-items: center; }
+.cite-rows strong { text-align: right; }
+.bar > span { display: block; height: 0.8rem; background: var(--teal); border-radius: 0 4px 4px 0; }
+.cite-years { display: flex; gap: 0.75rem; }
+.cite-years li { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 0.9rem; color: var(--muted); }
+.col { width: 2.25rem; background: var(--teal); border-radius: 4px 4px 0 0; margin-bottom: 0.25rem; }
+.cites p { font-size: 0.85rem; color: var(--muted); margin: 1rem 0 0; }
+@media (forced-colors: active) { .bar > span, .col { background: CanvasText; forced-color-adjust: none; } }
+
 /* Events */
 .event { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem; align-items: start; }
 .event img { border: 1px solid var(--line); border-radius: 4px; }
