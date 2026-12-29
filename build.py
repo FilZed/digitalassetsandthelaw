@@ -203,18 +203,24 @@ def long_date(iso):
     return f"{int(day)} {months[int(month) - 1]} {year}"
 
 
+def source_class(name):
+    """Each source keeps its own colour in both charts (see style.css)."""
+    return "src-" + name.lower().replace(" ", "-")
+
+
 def citations_panel():
     """Citation counts as small bar charts; every value is also written as text."""
     data = json.loads((SRC / "citations.json").read_text(encoding="utf-8"))
     top = max(s["count"] for s in data["sources"])
     rows = "\n".join(
         f"""          <li>{ext(s['url'], escape(s['name']))}
-            <span class="bar"><span style="width: {100 * s['count'] / top:.1f}%"></span></span>
+            <span class="bar"><span class="{source_class(s['name'])}" style="width: {100 * s['count'] / top:.1f}%"></span></span>
             <strong>{s['count']}</strong></li>""" for s in data["sources"])
     years = data["by_year"]["years"]
+    by_year_class = source_class(data["by_year"]["source"])
     peak = max(n for _, n in years)
     cols = "\n".join(
-        f"""          <li><strong>{n}</strong><span class="col" style="height: {5 * n / peak:.2f}rem"></span>{y}</li>"""
+        f"""          <li><strong>{n}</strong><span class="col {by_year_class}" style="height: {5 * n / peak:.2f}rem"></span>{y}</li>"""
         for y, n in years)
     by_date = {}
     for s in data["sources"]:
