@@ -21,6 +21,6 @@ Images live in `docs/img/`.
 
 On the first day of each month the workflow `.github/workflows/citations.yml` runs
 `update_citations.py`, which reads OpenAlex and Semantic Scholar, rebuilds the pages and publishes
-them. Scopus has no open access to its counts: update `count` and `checked` by hand in
+them. Scopus has no open access to its counts: update `count`, `years` and `checked` by hand in
 `src/citations.json`. If a source fails, the last valid count stays online and the run is marked
 as failed.

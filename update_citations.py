@@ -15,7 +15,7 @@ from pathlib import Path
 FILE = Path(__file__).parent / "src" / "citations.json"
 OPENALEX = "https://api.openalex.org/works/W4390004955?select=cited_by_count,counts_by_year"
 SEMANTIC = ("https://api.semanticscholar.org/graph/v1/paper/"
-            "DOI:10.4324/9781003258261?fields=citationCount")
+            "DOI:10.4324/9781003258261")
 FIRST_YEAR = 2024
 
 
@@ -54,18 +54,28 @@ def refresh(data, today, fetch=get):
         sources[name].update(count=count, checked=today.isoformat())
         return answer
 
+    def set_years(name, pairs):
+        found = {}
+        for year, n in pairs:
+            if year and int(year) >= FIRST_YEAR:
+                found[int(year)] = found.get(int(year), 0) + int(n)
+        if not found:
+            raise ValueError("no years")
+        sources[name]["years"] = {str(y): found.get(y, 0) for y in range(FIRST_YEAR, max(found) + 1)}
+
+    # A new year appears with its first citation.
     openalex = update("OpenAlex", OPENALEX, "cited_by_count")
     if openalex:
         try:
-            found = {int(y["year"]): int(y["cited_by_count"]) for y in openalex["counts_by_year"]}
-            if not found:
-                raise ValueError("no years")
-            # A new year appears with its first citation.
-            data["by_year"]["years"] = [
-                [str(y), found.get(y, 0)] for y in range(FIRST_YEAR, max(found) + 1)][-6:]
+            set_years("OpenAlex", [(y["year"], y["cited_by_count"]) for y in openalex["counts_by_year"]])
         except (KeyError, TypeError, ValueError) as error:
             problems.append(f"OpenAlex: counts by year not valid ({error!r})")
-    update("Semantic Scholar", SEMANTIC, "citationCount")
+    if update("Semantic Scholar", SEMANTIC + "?fields=citationCount", "citationCount"):
+        try:
+            citing = fetch(SEMANTIC + "/citations?fields=year&limit=1000")["data"]
+            set_years("Semantic Scholar", [(c["citingPaper"].get("year"), 1) for c in citing])
+        except Exception as error:
+            problems.append(f"Semantic Scholar: years not valid ({error!r})")
     return problems
 
 

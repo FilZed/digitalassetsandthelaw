@@ -216,12 +216,18 @@ def citations_panel():
         f"""          <li>{ext(s['url'], escape(s['name']))}
             <span class="bar"><span class="{source_class(s['name'])}" style="width: {100 * s['count'] / top:.1f}%"></span></span>
             <strong>{s['count']}</strong></li>""" for s in data["sources"])
-    years = data["by_year"]["years"]
-    by_year_class = source_class(data["by_year"]["source"])
-    peak = max(n for _, n in years)
+    dated = [s for s in data["sources"] if s.get("years")]
+    undated = [escape(s["name"]) for s in data["sources"] if not s.get("years")]
+    all_years = [int(y) for s in dated for y in s["years"]]
+    years = [str(y) for y in range(min(all_years), max(all_years) + 1)][-6:]
+    peak = max(n for s in dated for n in s["years"].values())
     cols = "\n".join(
-        f"""          <li><strong>{n}</strong><span class="col {by_year_class}" style="height: {5 * n / peak:.2f}rem"></span>{y}</li>"""
-        for y, n in years)
+        '          <li><span class="group">' + "".join(
+            f"""<span class="item"><strong><span class="sr">{escape(s['name'])}: </span>{n}</strong>"""
+            f"""<span class="col {source_class(s['name'])}" style="height: {5 * n / peak:.2f}rem"></span></span>"""
+            for s in dated for n in [s["years"].get(y, 0)]) + f"</span><span>{y}</span></li>"
+        for y in years)
+    no_years = f" No yearly figures for {' and '.join(undated)}." if undated else ""
     by_date = {}
     for s in data["sources"]:
         by_date.setdefault(s["checked"], []).append(escape(s["name"]))
@@ -233,12 +239,12 @@ def citations_panel():
         <ul class="cite-rows">
 {rows}
         </ul>
-        <h3>By year ({escape(data['by_year']['source'])})</h3>
+        <h3>By year</h3>
         <ul class="cite-years">
 {cols}
         </ul>
         <p>Last checked: {checked}. Each database covers different publications,
-          so the totals differ. Citations of single chapters are not included.</p>
+          so the totals differ. Citations of single chapters are not included.{no_years}</p>
       </section>"""
 
 
