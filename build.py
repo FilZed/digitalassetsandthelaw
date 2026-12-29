@@ -264,7 +264,7 @@ def page_book(href):
         </dl>
       </div>
       <div class="aside">
-      <img src="img/book-spine.jpg" width="900" height="1200"
+      <img class="cutout" src="img/book-spine-cutout.webp" width="872" height="1066"
            alt="The printed volume seen from the spine and the back cover">
       {citations_panel()}
       </div>

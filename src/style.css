@@ -127,6 +127,7 @@ dl.biblio dd { margin: 0; }
 /* Citation counts on "The Book" */
 .hero.top { align-items: start; }
 .aside img { max-height: 15rem; }
+.hero .aside img.cutout { filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.28)); }
 .cites { margin-top: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1.25rem 1.5rem; }
 .cites h2 { margin: 0; font-size: 1.35rem; }
 .cites h3 { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 1rem 0 0.4rem; }
