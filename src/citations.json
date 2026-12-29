@@ -1,9 +1,39 @@
 {
-  "checked": "29 December 2026",
   "sources": [
-    {"name": "OpenAlex", "count": 17, "url": "https://openalex.org/W4390004955"},
-    {"name": "Semantic Scholar", "count": 8, "url": "https://www.semanticscholar.org/paper/36313f8caa07f5b8386a40952ee88902f0acd2d7"},
-    {"name": "Scopus", "count": 4, "url": "https://www.scopus.com/pages/publications/85184561155"}
+    {
+      "name": "OpenAlex",
+      "count": 17,
+      "checked": "2026-12-29",
+      "url": "https://openalex.org/W4390004955"
+    },
+    {
+      "name": "Semantic Scholar",
+      "count": 8,
+      "checked": "2026-12-29",
+      "url": "https://www.semanticscholar.org/paper/36313f8caa07f5b8386a40952ee88902f0acd2d7"
+    },
+    {
+      "name": "Scopus",
+      "count": 4,
+      "checked": "2026-12-29",
+      "url": "https://www.scopus.com/pages/publications/85184561155"
+    }
   ],
-  "by_year": {"source": "OpenAlex", "years": [["2024", 3], ["2025", 5], ["2026", 9]]}
+  "by_year": {
+    "source": "OpenAlex",
+    "years": [
+      [
+        "2024",
+        3
+      ],
+      [
+        "2025",
+        5
+      ],
+      [
+        "2026",
+        9
+      ]
+    ]
+  }
 }

@@ -195,6 +195,14 @@ def page_home(href):
   </div>"""
 
 
+def long_date(iso):
+    """2026-12-29 -> 29 December 2026"""
+    months = ("January February March April May June July August September October "
+              "November December").split()
+    year, month, day = iso.split("-")
+    return f"{int(day)} {months[int(month) - 1]} {year}"
+
+
 def citations_panel():
     """Citation counts as small bar charts; every value is also written as text."""
     data = json.loads((SRC / "citations.json").read_text(encoding="utf-8"))
@@ -208,6 +216,11 @@ def citations_panel():
     cols = "\n".join(
         f"""          <li><strong>{n}</strong><span class="col" style="height: {5 * n / peak:.2f}rem"></span>{y}</li>"""
         for y, n in years)
+    by_date = {}
+    for s in data["sources"]:
+        by_date.setdefault(s["checked"], []).append(escape(s["name"]))
+    checked = long_date(data["sources"][0]["checked"]) if len(by_date) == 1 else "; ".join(f"{' and '.join(names)}, {long_date(day)}"
+                        for day, names in sorted(by_date.items(), reverse=True))
     return f"""<section class="cites" aria-labelledby="cites-title">
         <h2 id="cites-title">Citations of the book</h2>
         <h3>By database</h3>
@@ -218,7 +231,7 @@ def citations_panel():
         <ul class="cite-years">
 {cols}
         </ul>
-        <p>Checked on {escape(data['checked'])}. Each database covers different publications,
+        <p>Last checked: {checked}. Each database covers different publications,
           so the totals differ. Citations of single chapters are not included.</p>
       </section>"""
 
